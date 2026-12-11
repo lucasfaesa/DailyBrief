@@ -12,7 +12,7 @@ collection:
   min_relevance: 2            # Items rated below this (trivial/clickbait) are dropped
   max_high_relevance: 15      # Maximum items that get a comments summary
   relevance_threshold: 4      # Minimum relevance score for a comments summary
-  max_items_per_theme: 20     # Best items kept per theme after classification (relevance, then newest)
+  max_items_per_theme: 10     # Best items kept per theme after classification (relevance, then newest)
 
 # ── Hacker News ──────────────────────────────────────────────
 hacker_news:
