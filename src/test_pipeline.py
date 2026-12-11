@@ -23,14 +23,17 @@ cfg = {"collection": {"batch_size": 10, "batch_text_chars": 100, "min_relevance"
                       "relevance_threshold": 4, "max_high_relevance": 5, "max_items_per_theme": 20}}
 items = [
     {"id": "a", "title": "A", "source": "s", "category_hint": "others", "comments": ["hi"]},
-    {"id": "b", "title": "B", "source": "s", "category_hint": "anime", "comments": []},
+    {"id": "b", "title": "B", "source": "s", "category_hint": "science", "comments": []},
     {"id": "c", "title": "C", "source": "s", "category_hint": "others", "comments": []},
 ]
 out = pipeline.process_items(items, cfg, FakeRouter())
 assert [i["id"] for i in out] == ["a", "b"], out
 a, b = out
 assert a["theme"] == "national_politics" and a["article_summary"] == "long" and a["comments_summary"] == "c"
-assert b["theme"] == "anime" and b["relevance"] == 2 and "article_summary" not in b
+assert b["theme"] == "science" and b["relevance"] == 2 and "article_summary" not in b
+assert pipeline._normalize_theme("anime") == "others"
+assert pipeline._normalize_theme("movies") == "others"
+assert pipeline._normalize_theme("judo") == "others" and pipeline._normalize_theme("bjj") == "others"
 
 
 class DedupRouter:
@@ -75,4 +78,7 @@ print("router ok")
 
 assert pipeline._is_eligible_concurso({"title": "Banestes divulga novos editais de concurso com salários de até R$ 6,3 mil"})
 assert pipeline._is_eligible_concurso({"title": "Prefeitura abre vaga de analista de TI"})
+assert pipeline._is_eligible_concurso({"title": "UFES abre inscrições para processo seletivo de TI"})
 assert not pipeline._is_eligible_concurso({"title": "Rio Bananal oferece 120 vagas na Educação"})
+assert not pipeline._is_eligible_concurso({"title": "Participe da pesquisa de satisfação de TI"})
+assert not pipeline._is_eligible_concurso({"title": "Hucam/Ufes conquista certificação federal e amplia atendimento"})

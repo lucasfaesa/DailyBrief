@@ -21,10 +21,6 @@ ALLOWED_THEMES = [
     "steamdeck",
     "game_dev",
     "custom_engines",
-    "anime",
-    "judo",
-    "bjj",
-    "movies",
     "crypto",
     "science",
     "economy",
@@ -38,7 +34,7 @@ THEME_COMPAT = {
     "politica_internacional": "international_politics",
     "tecnologia": "technology",
     "games": "gaming",
-    "animes": "anime",
+    "animes": "others",
     "ciencia": "science",
     "economia": "economy",
     "concursos_es": "concursos",
@@ -55,14 +51,10 @@ THEME_GUIDE = """- national_politics: ONLY Brazilian politics — federal/state 
 - steamdeck: Valve's Steam Deck and its ecosystem — Steam Deck hardware/OLED/successors, SteamOS updates, Proton/Linux gaming compatibility, Deck Verified ratings, games running on the Deck, handheld PC comparisons with the Steam Deck. Generic Steam client updates without Deck/SteamOS changes are NOT steamdeck (relevance 1-2).
 - game_dev: game development and the game industry as a business — studio layoffs, closures, hiring, growth, funding, acquisitions, revenue, engines (Unity, Unreal, Godot), dev tools, postmortems, developer working conditions.
 - custom_engines: building game/graphics engines from scratch — rendering and graphics programming, engine architecture, low-level performance, GPU APIs (Vulkan, DirectX, Metal), open-source engines like Bevy, Stride, Flax, O3DE. Unity/Unreal/Godot product news stays in game_dev.
-- judo: judo — competitions (IJF World Tour, Grand Slams, Olympics, Brazilian/state championships), athletes, rankings, federations (CBJ, FEJUES), judo clubs and events.
-- bjj: Brazilian jiu-jitsu and submission grappling — competitions (IBJJF, CBJJ, ADCC, Copa Pódio, superfights), athletes, academies/teams, rules. Pure MMA/UFC news goes to others unless it is about jiu-jitsu itself.
-- anime: anime, manga, Japanese animation and pop culture.
-- movies: films, TV series and streaming — releases, trailers, reviews, box office, studios, festivals, awards. Anime goes to anime; telenovelas and celebrity gossip are not movies.
 - crypto: cryptocurrencies, Bitcoin, Ethereum, blockchain, exchanges, stablecoins, crypto regulation and prices.
 - science: research, space, health studies, environment science.
 - economy: markets, inflation, interest rates, companies' finances, jobs, trade (crypto goes to crypto).
-- concursos: public contests (concursos públicos) and simplified selection processes / temporary contracts (processos seletivos simplificados / contratações temporárias / DT) strictly located in the state of Espírito Santo (ES), Brazil, with positions the reader can apply to: IT roles (TI/TIC, software, systems analysis, data, infra, IT support), OR generic nível médio / nível superior roles open to any graduate (bank clerk/técnico bancário, administrative assistant/agente administrativo, analyst roles without a specific degree), including cadastro de reserva. Contests outside ES, or whose roles all require another specific profession (education, pedagogy, teaching, healthcare, medicine, nursing, law, non-computer engineering, agronomy, drivers, lifeguards, guards), or generic institutional notices (like language proficiency exams) must NOT be categorized here and must receive relevance 1.
+- concursos: public contests (concursos públicos) and simplified selection processes / temporary contracts (processos seletivos simplificados / contratações temporárias / DT) strictly located in the state of Espírito Santo (ES), Brazil, that the reader can actually apply to (edital published, registrations open, vacancies announced), with positions: IT roles (TI/TIC, software, systems analysis, data, infra, IT support), OR generic nível médio / nível superior roles open to any graduate (bank clerk/técnico bancário, administrative assistant/agente administrativo, analyst roles without a specific degree), including cadastro de reserva. Institutional news from public bodies — satisfaction surveys, certifications, awards, events, appointments, rankings, supplier contracts — is NOT a concurso. Contests outside ES, or whose roles all require another specific profession (education, pedagogy, teaching, healthcare, medicine, nursing, law, non-computer engineering, agronomy, drivers, lifeguards, guards), or generic institutional notices (like language proficiency exams) must NOT be categorized here and must receive relevance 1.
 - others: everything else (sports, weather, crime, lifestyle)."""
 
 BATCH_PROMPT = """You are an objective news editor for a Brazilian reader.
@@ -79,11 +71,11 @@ Theme definitions (follow strictly, the source hint can be wrong):
 Rules: be strictly factual, use only the given text, no opinions. If the text is only a title, keep the summary short.
 The reader does NOT want gossip: celebrity personal lives, relationships, influencers, reality shows (BBB, A Fazenda), telenovelas/soap operas and their actors, red carpets, "relembre" nostalgia pieces. Give any such article relevance 1 (it will be dropped), whatever its theme.
 For items from Reddit (source starts with "Reddit /r/"): give relevance 1 or 2, regardless of theme or upvotes, to low-effort posts — memes/images, a one-line question asking other users about their experience ("does your X do this?", "anyone else..."), complaints, or shower-thoughts with no real informational content. Keep normal relevance only for Reddit posts with substantive, factual content.
-Target for 'concursos': The reader is an IT Master's graduate located in Espírito Santo (ES). Keep opportunities in Espírito Santo (ES) for IT roles AND for generic nível médio / nível superior roles any graduate can take (técnico bancário, agente/assistente administrativo, generic analyst), including cadastro de reserva. Give relevance 1 (which DROPS the item entirely) to:
+Target for 'concursos': The reader is an IT Master's graduate located in Espírito Santo (ES). Keep opportunities in Espírito Santo (ES) for IT roles AND for generic nível médio / nível superior roles any graduate can take (técnico bancário, agente/assistente administrativo, generic analyst), including cadastro de reserva. An item is only a 'concursos' item when it is an actual application opportunity — a concurso, processo seletivo, simplified selection or temporary contract with an edital, open registrations or announced vacancies. Give relevance 1 (which DROPS the item entirely) to:
   - ANY contest/selection outside Espírito Santo (ES);
   - ANY contest whose positions all require another specific profession (e.g. teachers/pedagogy, healthcare, law, civil/sanitary/environmental engineering, agriculture, drivers, lifeguards, municipal guards);
+  - Institutional news from public bodies that is not a contest opportunity — satisfaction surveys, certifications, awards, events, appointments, rankings, supplier contracts;
   - Generic academic/institutional notices (e.g. language proficiency exams, university calendars).
-For 'judo' and 'bjj': the reader trains in Espírito Santo (ES), Brazil, and only cares about ES championships that haven't happened yet — announcements/openings of an upcoming event (registration opens, dates and venue of a championship that "vai acontecer"/"terá"). Give those relevance 4 or 5. Give relevance 1 (dropped) to: recaps/results of events that already happened (medal counts, "fulano conquista ouro", placements, "N medalhas"), and anything about kids/youth categories (sub-11, sub-13, kids, infantil, juvenil) regardless of location. International and Brazilian national-level news about adult/senior competitions (IJF, Olympics, ADCC, major pro events) keeps normal relevance.
 Rate IT contests in ES (e.g., PRODEST, TJES TI, IFES TI, UFES TI, city hall IT analyst/technician) and state-level bank/court/agency contests with generic roles (e.g., Banestes, TJES, Sefaz, Detran) with relevance 4 or 5.
 
 {articles}
@@ -153,12 +145,25 @@ _IT_PHRASE_KWS = [
 
 _IT_WB_PATTERN = _re.compile("|".join(_IT_WORD_BOUNDARY_KWS), _re.IGNORECASE)
 
+# A 'concursos' item must announce an actual application opportunity (edital, open
+# registrations, vacancies) — institutional news that merely mentions a role is not one.
+_CONCURSO_INTENT_PATTERN = _re.compile(
+    "|".join([
+        r"\bconcurso", r"\bedital", r"\bseletiv\w*", r"\binscri\w*",
+        r"\bvaga\w*", r"\boportunidade\w*", r"\bcontrata\w*",
+        r"\bcadastro de reserva", r"\bchamada p[úu]blica\b",
+    ]),
+    _re.IGNORECASE,
+)
+
 
 def _is_eligible_concurso(item: dict) -> bool:
-    """Return True only if a 'concursos' item has IT or generic nível médio/superior roles.
+    """Return True only if a 'concursos' item announces a contest with IT or generic nível médio/superior roles.
 
-    Acts as a deterministic safety net after LLM classification, preventing
-    non-IT contests from passing through when the LLM ignores the drop rule.
+    Acts as a deterministic safety net after LLM classification, preventing both
+    non-IT contests and institutional news (surveys, certifications) from passing
+    through when the LLM ignores the drop rule. Requires an application-opportunity
+    keyword (concurso/edital/vagas/inscrições...) AND an eligible-role keyword.
     Uses word-boundary regex for short keywords and plain substring for phrases.
     """
     text = " ".join(filter(None, [
@@ -167,6 +172,8 @@ def _is_eligible_concurso(item: dict) -> bool:
         item.get("article_summary", ""),
         item.get("description", ""),
     ])).lower()
+    if not _CONCURSO_INTENT_PATTERN.search(text):
+        return False
     if _IT_WB_PATTERN.search(text):
         return True
     return any(kw in text for kw in _IT_PHRASE_KWS)

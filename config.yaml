@@ -13,9 +13,6 @@ collection:
   max_high_relevance: 15      # Maximum items that get a comments summary
   relevance_threshold: 4      # Minimum relevance score for a comments summary
   max_items_per_theme: 20     # Best items kept per theme after classification (relevance, then newest)
-  theme_caps:                 # Per-theme override of max_items_per_theme
-    judo: 10                  # judo + bjj share the "Judô & Jiu-Jitsu" tab 50/50 (BJJ news would crowd judo out)
-    bjj: 10
 
 # ── Hacker News ──────────────────────────────────────────────
 hacker_news:
@@ -38,14 +35,9 @@ reddit:
     - { name: gamedev,     category_hint: game_dev }
     - { name: gameenginedevs, category_hint: custom_engines }
     - { name: GraphicsProgramming, category_hint: custom_engines }
-    - { name: movies,      category_hint: movies }
     - { name: CryptoCurrency, category_hint: crypto }
     - { name: gaming,      category_hint: gaming }
     - { name: SteamDeck,   category_hint: steamdeck }
-    - { name: judo,        category_hint: judo }
-    - { name: WrestleJudoJitsu, category_hint: bjj }
-    - { name: bjj,         category_hint: bjj }
-    - { name: anime,       category_hint: anime }
     - { name: science,     category_hint: science }
 
 # ── RSS Feeds ────────────────────────────────────────────────
@@ -84,15 +76,6 @@ rss_feeds:
   - { name: "Steam Deck (Valve)",   url: "https://store.steampowered.com/feeds/news/app/1675200/",  category_hint: steamdeck }
   - { name: "Boiling Steam",        url: "https://boilingsteam.com/feed/",                          category_hint: steamdeck }
   - { name: "GamingOnLinux",        url: "https://www.gamingonlinux.com/article_rss.php",           category_hint: steamdeck }
-  # Judo & BJJ (Google News search feeds: no key, links fall back to title + description)
-  - { name: "ge Judô",              url: "https://ge.globo.com/rss/ge/judo/",                       category_hint: judo, lookback_hours: 168 }
-  - { name: "Google News Judô",     url: "https://news.google.com/rss/search?hl=pt-BR&gl=BR&ceid=BR:pt-419&q=jud%C3%B4+when:1d",  category_hint: judo }
-  - { name: "Google News Judo",     url: "https://news.google.com/rss/search?hl=en-US&gl=US&ceid=US:en&q=judo+when:1d",     category_hint: judo }
-  - { name: "Google News Judô ES",  url: "https://news.google.com/rss/search?hl=pt-BR&gl=BR&ceid=BR:pt-419&q=jud%C3%B4+%22Esp%C3%ADrito+Santo%22+when:7d", category_hint: judo, lookback_hours: 168 }
-  - { name: "BJJEE",                url: "https://www.bjjee.com/feed/",                             category_hint: bjj }
-  - { name: "Graciemag",            url: "https://www.graciemag.com/feed/",                         category_hint: bjj, lookback_hours: 168 }
-  - { name: "Google News Jiu-Jitsu", url: "https://news.google.com/rss/search?hl=pt-BR&gl=BR&ceid=BR:pt-419&q=jiu-jitsu+when:1d", category_hint: bjj }
-  - { name: "Google News Jiu-Jitsu ES", url: "https://news.google.com/rss/search?hl=pt-BR&gl=BR&ceid=BR:pt-419&q=jiu-jitsu+%22Esp%C3%ADrito+Santo%22+when:7d", category_hint: bjj, lookback_hours: 168 }
   # Game development & industry
   - { name: "Game Developer",       url: "https://www.gamedeveloper.com/rss.xml",                   category_hint: game_dev }
   - { name: "GamesIndustry.biz",    url: "https://www.gamesindustry.biz/rss/gamesindustry_news_feed.rss", category_hint: game_dev }
@@ -112,12 +95,6 @@ rss_feeds:
   - { name: "Voxagon (Teardown)",   url: "https://blog.voxagon.se/feed.xml",                        category_hint: custom_engines, lookback_hours: 168 }
   - { name: "Flax Engine",          url: "https://flaxengine.com/blog/feed/",                       category_hint: custom_engines, lookback_hours: 168 }
   - { name: "Stride Engine",        url: "https://www.stride3d.net/feed.xml",                       category_hint: custom_engines, lookback_hours: 168 }
-  # Movies & TV
-  - { name: "Variety",              url: "https://variety.com/feed/",                               category_hint: movies }
-  - { name: "Deadline",             url: "https://deadline.com/feed/",                              category_hint: movies }
-  - { name: "IndieWire",            url: "https://www.indiewire.com/feed/",                         category_hint: movies }
-  - { name: "/Film",                url: "https://www.slashfilm.com/feed/",                         category_hint: movies }
-  - { name: "Pipoca Moderna",       url: "https://pipocamoderna.com.br/feed/",                      category_hint: movies }
   # Crypto
   - { name: "CoinDesk",             url: "https://www.coindesk.com/arc/outboundfeeds/rss/",         category_hint: crypto }
   - { name: "Cointelegraph",        url: "https://cointelegraph.com/rss",                           category_hint: crypto }
@@ -125,10 +102,6 @@ rss_feeds:
   - { name: "The Block",            url: "https://www.theblock.co/rss.xml",                         category_hint: crypto }
   - { name: "Livecoins",            url: "https://livecoins.com.br/feed/",                          category_hint: crypto }
   - { name: "Portal do Bitcoin",    url: "https://portaldobitcoin.uol.com.br/feed/",                category_hint: crypto }
-  # Anime
-  - { name: "Anime News Network",   url: "https://www.animenewsnetwork.com/all/rss.xml",            category_hint: anime }
-  - { name: "Crunchyroll News",     url: "https://cr-news-api-service.prd.crunchyrollsvc.com/v1/en-US/rss", category_hint: anime }
-  - { name: "MyAnimeList",          url: "https://myanimelist.net/rss/news.xml",                    category_hint: anime }
   # Science
   - { name: "Nature News",          url: "https://www.nature.com/nature.rss",                       category_hint: science }
   # Economy
@@ -176,9 +149,7 @@ themes:
   - gaming
   - game_dev
   - custom_engines
-  - movies
   - crypto
-  - anime
   - science
   - economy
   - concursos

@@ -17,9 +17,6 @@ const THEMES = {
   steamdeck:              { label: 'Steam Deck',        color: '#1a9fff' },
   game_dev:               { label: 'Game Dev',          color: '#ffb224' },
   custom_engines:         { label: 'Custom Engines',    color: '#0090ff' },
-  anime:                  { label: 'Anime',             color: '#ff5d8f' },
-  martial_arts:           { label: 'Judo & Jiu-Jitsu',  color: '#c2410c' },
-  movies:                 { label: 'Movies & TV',       color: '#e54666' },
   crypto:                 { label: 'Crypto',            color: '#f7931a' },
   others:                 { label: 'General',           color: '#8b8d98' },
   national_politics:      { label: 'National Politics', color: '#e5484d' },
@@ -27,11 +24,11 @@ const THEMES = {
 };
 
 // Archives generated before the English refactor use Portuguese keys;
-// judo and bjj are separate pipeline themes (capped 10 each) sharing one tab
+// retired themes (anime, movies, judo, bjj) have no tab and fall through to 'others'
 const THEME_COMPAT = {
-  judo: 'martial_arts', bjj: 'martial_arts',
+  animes: 'others',
   politica_nacional: 'national_politics', politica_internacional: 'international_politics',
-  tecnologia: 'technology', ia: 'ai', games: 'gaming', animes: 'anime',
+  tecnologia: 'technology', ia: 'ai', games: 'gaming',
   ciencia: 'science', economia: 'economy', concursos_es: 'concursos', outros: 'others',
 };
 

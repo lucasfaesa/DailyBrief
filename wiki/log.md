@@ -67,3 +67,5 @@ Translated all documentation, wiki pages, code docstrings/comments, pipeline pro
 ## [2026-10-22] fix | judo/bjj prompt: ES boost now only for upcoming-championship announcements, not results recaps or kids/youth news; reddit low-effort posts (memes, "does your X do this?") forced to relevance 1-2
 ## [2026-10-22] feat | inline video on the item's own video (og:video sniff on article pages; v.redd.it/YouTube/Vimeo on Reddit via its JSON listing, same request cost); detail view renders <video>/<iframe>
 ## [2026-11-12] fix | concursos: accept generic nível médio/superior ES contests (e.g. Banestes técnico bancário, cadastro reserva), not only IT; guard renamed _is_eligible_concurso with generic-role keywords
+## [2026-12-11] config | retired themes anime, movies, judo and bjj (sources, theme caps, prompt rules and site tabs removed; old archive items fall to others)
+## [2026-12-11] fix | concursos guard now requires an application-opportunity keyword (concurso/edital/vagas/inscrições…), so institutional news mentioning IT (satisfaction surveys, certifications) is dropped
