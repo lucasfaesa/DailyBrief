@@ -243,14 +243,18 @@ function revealTab(btn) {
   strip.scrollTo({ left: btn.offsetLeft - (strip.clientWidth - btn.offsetWidth) / 2, behavior: 'smooth' });
 }
 
-// On the Destaques page, light up the tab of the theme section currently under the header
+// On the Destaques page, light up the tab whose section title is closest to the viewport center
 function updateSpy() {
   let current = null;
   if (_activeTheme === 'all' && !els.home.classList.contains('hidden')) {
-    const line = $('app-header').getBoundingClientRect().bottom + 24;
+    const mid = window.innerHeight / 2;
+    let best = Infinity;
     for (const sec of els.home.querySelectorAll('.theme-section[data-theme]')) {
-      if (sec.getBoundingClientRect().top > line) break;
-      current = sec.dataset.theme;
+      const title = sec.querySelector('.section-title');
+      if (!title) continue;
+      const rect = title.getBoundingClientRect();
+      const dist = Math.abs(rect.top + rect.height / 2 - mid);
+      if (dist < best) { best = dist; current = sec.dataset.theme; }
     }
   }
   els.tabs.querySelectorAll('.tab-btn').forEach(btn => {

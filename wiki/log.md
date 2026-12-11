@@ -70,3 +70,4 @@ Translated all documentation, wiki pages, code docstrings/comments, pipeline pro
 ## [2026-12-11] config | retired themes anime, movies, judo and bjj (sources, theme caps, prompt rules and site tabs removed; old archive items fall to others)
 ## [2026-12-11] fix | concursos guard now requires an application-opportunity keyword (concurso/edital/vagas/inscrições…), so institutional news mentioning IT (satisfaction surveys, certifications) is dropped
 ## [2026-12-11] config | max_items_per_theme 20 → 10
+## [2026-12-11] feat | scrollspy on Destaques highlights the tab whose section title is closest to the viewport center (was: last section past the header)
