@@ -36,7 +36,7 @@ Orchestrates feeds in order: Hacker News → Reddit → RSS, returning a dedupli
 - `_reddit_video()`: sets `item["video"]` only for the post's own video — a self-hosted `v.redd.it` clip (`is_video` + `media.reddit_video.fallback_url`, video-only, no audio track) or a `post_hint: "rich:video"` link post pointing straight at YouTube/Vimeo (converted to an embed URL). Everything else (image/gallery/self/link-to-article posts) gets `video: null`.
 
 ### RSS Feeds
-- Parsed using `feedparser.parse(url)`.
+- Parsed using `feedparser.parse(url)`, but the feed is first fetched with `requests` and our own User-Agent (feedparser's default UA gets bot-challenge HTML from some sites, e.g. Nature). A feed that comes back with zero entries is logged and skipped.
 - Applies source-level `category_hint` from `config.yaml`.
 - Optional per-feed `lookback_hours` overrides the global window (e.g. custom-engine blogs and Espírito Santo concursos feeds use 168h because new entries appear periodically).
 - Entry date: `published_parsed`, falling back to `updated_parsed` (Atom feeds often only have `<updated>`).

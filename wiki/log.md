@@ -71,3 +71,4 @@ Translated all documentation, wiki pages, code docstrings/comments, pipeline pro
 ## [2026-12-11] fix | concursos guard now requires an application-opportunity keyword (concurso/edital/vagas/inscrições…), so institutional news mentioning IT (satisfaction surveys, certifications) is dropped
 ## [2026-12-11] config | max_items_per_theme 20 → 10
 ## [2026-12-11] feat | scrollspy on Destaques highlights the tab whose section title is closest to the viewport center (was: last section past the header)
+## [2026-12-11] fix | RSS fetched with own User-Agent via requests (Nature bot-challenge silently emptied the feed); warn when a feed returns no entries; science fallbacks ScienceDaily + Phys.org

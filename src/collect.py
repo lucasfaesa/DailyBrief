@@ -227,6 +227,15 @@ def collect_reddit(cfg: dict) -> list[dict]:
 
 # ── RSS Feeds ──────────────────────────────────────────────────────────────
 
+_RSS_UA = "DailyBrief/1.0 (automated news digest; contact via GitHub)"
+
+
+def _rss_get(url: str) -> bytes | None:
+    """Fetches a feed with our own User-Agent; feedparser's default UA is rejected by some sites (e.g. Nature)."""
+    resp = _http_get(url, headers={"User-Agent": _RSS_UA}, timeout=20)
+    return resp.content if resp is not None else None
+
+
 def collect_rss(cfg: dict) -> list[dict]:
     """Ingests news entries from configured RSS feeds."""
     limit_per: int = cfg["collection"]["max_items_per_source"]
@@ -241,10 +250,14 @@ def collect_rss(cfg: dict) -> list[dict]:
         # Low-frequency blogs (e.g. engine dev) would almost never post inside the default window
         cutoff = _cutoff(feed_cfg.get("lookback_hours", default_lookback))
 
-        try:
-            feed = feedparser.parse(url)
-        except Exception as exc:
-            logger.warning("RSS feed %s failed: %s", name, exc)
+        content = _rss_get(url)
+        if content is None:
+            logger.warning("RSS feed %s skipped: fetch failed", name)
+            continue
+        feed = feedparser.parse(content)
+        if not feed.entries:
+            # Bot-challenge pages parse as an empty feed without raising
+            logger.warning("RSS feed %s returned no entries (bozo=%s)", name, feed.bozo)
             continue
 
         count = 0

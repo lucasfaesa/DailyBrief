@@ -102,8 +102,10 @@ rss_feeds:
   - { name: "The Block",            url: "https://www.theblock.co/rss.xml",                         category_hint: crypto }
   - { name: "Livecoins",            url: "https://livecoins.com.br/feed/",                          category_hint: crypto }
   - { name: "Portal do Bitcoin",    url: "https://portaldobitcoin.uol.com.br/feed/",                category_hint: crypto }
-  # Science
+  # Science (Nature alone is block-prone; ScienceDaily and Phys.org are the fallbacks)
   - { name: "Nature News",          url: "https://www.nature.com/nature.rss",                       category_hint: science }
+  - { name: "ScienceDaily",         url: "https://www.sciencedaily.com/rss/all.xml",                 category_hint: science }
+  - { name: "Phys.org",             url: "https://phys.org/rss-feed/",                               category_hint: science }
   # Economy
   - { name: "G1 Economia",          url: "https://g1.globo.com/rss/g1/economia/",                   category_hint: economy }
   - { name: "InfoMoney",            url: "https://www.infomoney.com.br/feed/",                      category_hint: economy }
